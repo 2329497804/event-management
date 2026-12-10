@@ -14,4 +14,5 @@ Route::get('/user', function (Request $request) {
 Route::apiResource('events', EventController::class);
 
 Route::apiResource('events.attendees', AttendeeController::class)
-    ->scoped(['attendee' => 'event']); // attendee 必须属于当前 event
+    ->scoped()
+    ->except(['update']); // attendee 必须属于当前 event

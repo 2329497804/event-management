@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Event;
+use App\Notifications\EventReminderNotification;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -25,10 +26,15 @@ class SendEventReminders extends Command
         $eventCount = $events->count();
         $eventLabel = Str::plural('event', $eventCount);
 
+        $this->info("Found {$eventCount} {$eventLabel}");
         $events->each(
             fn ($event) => $event->attendees->each(
-                fn ($attendee) => $this->info("Notifying the user {$attendee->user->name} attended the event {$attendee->event->name}")));
+                fn ($attendee) => $this->info("Notifying the user {$attendee->user->id} attended the event {$attendee->event->id}")));
 
-        $this->info("Found {$eventCount} {$eventLabel}");
+        $events->each(
+            fn ($event) => $event->attendees->each(
+                fn ($attendee) => $attendee->user->notify(
+                    new EventReminderNotification($event)
+                )));
     }
 }

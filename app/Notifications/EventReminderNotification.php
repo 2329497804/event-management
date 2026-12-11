@@ -9,7 +9,7 @@ use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 // php artisan make:notification EventReminderNotification
-class EventReminderNotification extends Notification
+class EventReminderNotification extends Notification implements ShouldQueue // 使用队列
 {
     use Queueable;
 

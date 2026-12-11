@@ -18,7 +18,7 @@ Route::post('logout', [AuthController::class, 'logout'])
 
 Route::apiResource('events', EventController::class)
     ->only('index', 'show');
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::apiResource('events', EventController::class)
         ->except('index', 'show');
 });
@@ -27,7 +27,7 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::apiResource('events.attendees', AttendeeController::class)
     ->scoped()
     ->only('index', 'show'); // attendee 必须属于当前 event
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::apiResource('events.attendees', AttendeeController::class)
         ->scoped()
         ->only('store', 'destroy');

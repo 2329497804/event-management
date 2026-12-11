@@ -26,4 +26,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
 Route::apiResource('events.attendees', AttendeeController::class)
     ->scoped()
-    ->except(['update']); // attendee 必须属于当前 event
+    ->only('index', 'show'); // attendee 必须属于当前 event
+Route::middleware('auth:sanctum')->group(function () {
+    Route::apiResource('events.attendees', AttendeeController::class)
+        ->scoped()
+        ->only('store', 'destroy');
+});

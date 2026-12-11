@@ -7,6 +7,7 @@ use App\Http\Resources\EventResource;
 use App\Http\Traits\CanLoadRelationships;
 use App\Models\Event;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 // php artisan make:controller Api/EventController --api
 class EventController extends Controller
@@ -61,6 +62,8 @@ class EventController extends Controller
      */
     public function update(Request $request, Event $event)
     {
+        Gate::authorize('update-event', $event);
+
         $event->update(
             $request->validate([
             'name' => 'sometimes|string|max:255',
